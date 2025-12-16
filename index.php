@@ -1,11 +1,29 @@
-<?php include('contents/content-header.php'); ?>
-<main role="main" class="container">
-	<div class="row justify-content-md-center">
-		<div class="col-md-auto mt-3">
-			<!-- FORM UPLOAD TUGAS -->
-			<?php include('contents/form-upload.php'); ?>
-			<!-- ################# -->
-		</div>
-	</div>
-</main>
-<?php include('contents/content-footer.php'); ?>
+<?php
+// Initialize the session
+session_start();
+ 
+// Check if the user is logged in
+if(isset($_SESSION["loggedin"]) && $_SESSION["loggedin"] === true){
+    
+    // Check the user's role
+    $role = $_SESSION["role"];
+
+    // Redirect based on role
+    if ($role == 'admin') {
+        header("location: admin/index.php");
+    } elseif ($role == 'guru') {
+        header("location: guru/index.php");
+    } elseif ($role == 'siswa') {
+        header("location: siswa/index.php");
+    } else {
+        // If role is not set or unknown, logout for safety
+        header("location: logout.php");
+    }
+    exit;
+
+} else {
+    // If not logged in, redirect to login page
+    header("location: login.php");
+    exit;
+}
+?>

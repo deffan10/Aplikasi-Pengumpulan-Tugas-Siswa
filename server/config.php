@@ -2,7 +2,7 @@
 $servername = "localhost";
 $username = "root";
 $password = "";
-$database = "tugas";
+$database = "learnify";
 
 $conn = mysqli_connect($servername, $username, $password, $database);
 
